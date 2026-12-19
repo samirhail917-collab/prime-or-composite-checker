@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prime or Composite Checker</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:24px;line-height:1.5;color:#1f2328}input,button{font:inherit;padding:10px;margin:6px 6px 6px 0}button{cursor:pointer}#result{font-weight:700;margin-top:16px}</style></head>
+<body><h1>Prime or Composite Checker</h1><p>Enter a whole number to see whether it is prime, composite, or neither.</p>
+<label>Number <input id="n" type="number" value="29"></label><button id="go">Check</button><p id="result" aria-live="polite"></p>
+<script>document.getElementById('go').onclick=()=>{const n=+document.getElementById('n').value,r=document.getElementById('result');if(!Number.isInteger(n)||n<0){r.textContent='Please enter a whole number of 0 or more.';return}if(n<2){r.textContent=n+' is neither prime nor composite.';return}for(let i=2;i*i<=n;i++){if(n%i===0){r.textContent=n+' is composite because '+i+' x '+(n/i)+' = '+n+'.';return}}r.textContent=n+' is prime.';};</script></body></html>
